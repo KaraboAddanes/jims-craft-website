@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jimmy’s Craft Creations</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --grad-main: linear-gradient(135deg,#3b9feb,#f8cdda); 
+  --grad-accent: linear-gradient(90deg,#F8EFEA,#096983);
+  --grad-alt: linear-gradient(135deg,#00c6ff,#0072ff);
+  --dark:#111;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#DED369;
+  color:#222;
+  scroll-behavior:smooth;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav{
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--grad-alt);
+  color:#fff;
+  padding:10px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+}
+
+nav a:hover{opacity:.8}
+
+/* HERO SLIDESHOW */
+.hero{
+  position: relative;
+  min-height:95vh;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow: hidden;
+}
+
+.slideshow-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  background-size: cover;
+  background-position: center;
+}
+
+.slide.active { opacity: 1; }
+
+.slide::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  padding: 20px;
+}
+
+.hero h1{ font-size:3.4rem; margin-bottom: 20px; }
+.hero p{ max-width:750px; margin:auto; line-height:1.8; font-size:1.1rem; }
+
+.btn{
+  display:inline-block;
+  margin-top:25px;
+  padding:14px 34px;
+  border-radius:40px;
+  background:var(--grad-accent);
+  color:white;
+  text-decoration:none;
+  font-weight:600;
+  transition:.4s;
+}
+
+.btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+/* SECTIONS */
+section{ padding:90px 40px; }
+.section-title{ text-align:center; margin-bottom:60px; }
+.section-title h2{ font-size:2.6rem; }
+
+/* SERVICES OVERVIEW */
+.services-grid{
+  max-width:1300px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;
+}
+
+.service-card{
+  background:white;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 25px 50px rgba(0,0,0,.12);
+  transition:.5s;
+  cursor:pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+.service-card:hover{ transform:translateY(-10px) scale(1.03); }
+.service-card img{ width:100%; height:220px; object-fit:cover; }
+.service-card div{ padding:25px; }
+
+/* AUTO-SLIDING GALLERY */
+.slider-container {
+  width: 100%;
+  overflow: hidden;
+  background: #f9f9f9;
+  padding: 40px 0;
+  position: relative;
+}
+
+.slider-track {
+  display: flex;
+  width: calc(300px * 12); /* Double the items for seamless loop */
+  animation: scrollLeft 30s linear infinite;
+}
+
+.slider-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-300px * 6)); } /* Adjust based on item count */
+}
+
+.gallery-item {
+  width: 280px;
+  height: 350px;
+  flex-shrink: 0;
+  margin: 0 10px;
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  color: white;
+  padding: 15px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+/* LIGHTBOX STYLE */
+#lightbox {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.9);
+  justify-content: center;
+  align-items: center;
+}
+
+#lightbox img {
+  max-width: 90%;
+  max-height: 80%;
+  border: 5px solid #fff;
+}
+
+#lightbox .close {
+  position: absolute;
+  top: 30px; right: 40px;
+  color: #fff; font-size: 40px;
+  cursor: pointer;
+}
+
+/* SERVICE DETAILS */
+.detail{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+
+.detail img{ width:100%; border-radius:30px; box-shadow:0 30px 60px rgba(0,0,0,.2); }
+.detail:nth-child(even){ direction:rtl; }
+.detail:nth-child(even) div{ direction:ltr; }
+
+/* TESTIMONIALS */
+.testimonials-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.testimonial-card {
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  border-top: 5px solid #00c6ff;
+}
+
+.client-info { display: flex; align-items: center; gap: 15px; margin-top: 20px; }
+.client-info img { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+
+/* CONTACT */
+.contact{ background:var(--grad-main); color:white; text-align:center; }
+.contact a{ color:#ffe259; text-decoration:none; font-weight:600; }
+
+/* FOOTER */
+footer{ background:#000; color:white; text-align:center; padding:30px; }
+
+@media(max-width:900px){
+  .detail{grid-template-columns:1fr}
+  .hero h1 { font-size: 2.2rem; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <img src="JIM LOGO.png" width="80" height="80" alt="Jimmy's Logo" style="object-fit: contain;">
+  <div>
+    <a href="#about">ABOUT</a>
+    <a href="#services">SERVICES</a>
+    <a href="#projects">PROJECTS</a>
+    <a href="#testimonials">REVIEWS</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="slideshow-container">
+    <div class="slide active" style="background-image: url('CAMERA.png');"></div>
+    <div class="slide" style="background-image: url('PLUMBING.jpg');"></div>
+    <div class="slide" style="background-image: url('CONTROL.png');"></div>
+    <div class="slide" style="background-image: url('SECURITY SYSTEMS INSTALLATIONS.jpg');"></div>
+    <div class="slide" style="background-image: url('MOTLAKASE.jpg');"></div>
+  </div>
+
+  <div class="hero-content">
+    <h1>Reliable Craftsmanship & Technical Services</h1>
+    <p>Professional electrical, plumbing, tiling, security, and air conditioning solutions.</p>
+    <a href="#services" class="btn">Explore Our Services</a>
+  </div>
+</div>
+
+<section id="about">
+  <div class="section-title">
+    <h2>About Jimmy’s Craft Creations</h2>
+  </div>
+  <p style="max-width:900px;margin:auto;text-align:center;line-height:1.9">
+    We are a multi-service craftsmanship business offering dependable installation and maintenance solutions.
+  </p>
+</section>
+
+<section id="services">
+  <div class="section-title">
+    <h2>Our Professional Services</h2>
+  </div>
+  <div class="services-grid">
+    <a href="#electrical" class="service-card"><img src="ELECTRICAL INSTALLATIONS.jpg" alt="Electrical"><div><h3>Electrical</h3></div></a>
+    <a href="#plumbing" class="service-card"><img src="PLUMBING.jpg" alt="Plumbing"><div><h3>Plumbing</h3></div></a>
+    <a href="#tiling" class="service-card"><img src="TILE.jpg" alt="Tiling"><div><h3>Tiling</h3></div></a>
+    <a href="#security" class="service-card"><img src="SECURITY SYSTEMS INSTALLATIONS.jpg" alt="Security"><div><h3>Security</h3></div></a>
+    <a href="#ac" class="service-card"><img src="AIRCON.jpg" alt="AC"><div><h3>Aircon</h3></div></a>
+  </div>
+</section>
+
+<section id="projects" style="padding: 60px 0;">
+    <div class="section-title">
+      <h2>RECENT WORK</h2>
+      <p>We are here to serve you..</p>
+    </div>
+  
+    <div class="slider-container">
+      <div class="slider-track">
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="ALARM.jpg" alt="Work 1">
+          <div class="gallery-overlay"><h4>SECURITY INSTALLATIONS</h4></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="STARLINK.png" alt="Work 2">
+          <div class="gallery-overlay"><h4>INTERNET INSTALLATION</h4></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="CAM.png" alt="Work 3">
+          <div class="gallery-overlay"><h4>SECURITY SETUP</h4></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="CAM2.png" alt="Work 4">
+          <div class="gallery-overlay"><h4>CCTV INSTALLATIONS</h4></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="FENCE.png" alt="Work 5">
+          <div class="gallery-overlay"><h4>ELECTRIC FENCE</h4></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox(this)">
+          <img src="ELECTRIC.jpg" alt="Work 6">
+          <div class="gallery-overlay"><h4>ELECTRIC INSTALLATION</h4></div>
+        </div>
+        
+      </div>
+    </div>
+</section>
+
+<div id="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <img id="lightbox-img" src="">
+</div>
+
+<section id="electrical">
+  <div class="detail">
+    <img src="ELECTRIC.jpg">
+    <div>
+      <h2>Electrical Installations</h2>
+      <p>Safe and compliant electrical installations for homes, offices, and industrial facilities.</p>
+    </div>
+  </div>
+</section>
+
+<section id="plumbing">
+  <div class="detail">
+    <img src="PLUMB.jpg">
+    <div>
+      <h2>Plumbing Services</h2>
+      <p>Efficiency, durability, and long-term performance for all your plumbing needs.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tiling">
+  <div class="detail">
+    <img src="TILING.jpg">
+    <div>
+      <h2>Tiling Services</h2>
+      <p>Clean finishes and modern designs for any room in your house or office.</p>
+    </div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="detail">
+    <img src="SECURITY.jpg">
+    <div>
+      <h2>Security Systems</h2>
+      <p>CCTV cameras and alarm systems to protect your property and peace of mind.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ac">
+  <div class="detail">
+    <img src="AC.jpg">
+    <div>
+      <h2>Air Conditioning</h2>
+      <p>Optimal cooling and energy efficiency through expert installation and maintenance.</p>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" style="background-color: #f0f2f7;">
+    <div class="section-title"><h2>What Our Clients Say</h2></div>
+    <div class="testimonials-container">
+        <div class="testimonial-card">
+            <p>"I hired Jim's Crafty Creations to install a complete electric fence... I couldn't be happier!"</p>
+            <div class="client-info"><img src="MAN.jpg" alt="John"><h4>JOHN SEDIMO.</h4></div>
+        </div>
+        <div class="testimonial-card">
+            <p>"CCTV installation was seamless. Punctual, neat, and professional service!"</p>
+            <div class="client-info"><img src="LADY.jpg" alt="Silvia"><h4>SILVIA SECONE</h4></div>
+        </div>
+        <div class="testimonial-card">
+            <p>"The quality of work was top-notch, and their customer service was outstanding."</p>
+            <div class="client-info"><img src="MAN.jpg" alt="Abel"><h4>ABEL MOSIAME.</h4></div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Get in Touch</h2>
+  <p><img src="CALL.png" width="22" height="25" style="vertical-align:middle;"> <a href="tel:+26777432321">+267 77432321</a></p>
+  <p><img src="WHATSAPP.png" width="22" height="25" style="vertical-align:middle;"> <a href="tel:+26774251645">+267 74251645</a></p>
+  <p><img src="EMAIL.png" width="26" height="25" style="vertical-align:middle;"> <a href="mailto:jimscraftycreations@hotmail.com">jimscraftycreations@hotmail.com</a></p>
+</section>
+
+<footer>
+  © 2026 Jimmy’s Craft Creations • Developed By Sediba Tech Solutions 
+</footer>
+
+<script>
+  /* SLIDESHOW */
+  let slideIndex = 0;
+  const slides = document.querySelectorAll('.slide');
+  function showSlides() {
+    slides.forEach(slide => slide.classList.remove('active'));
+    slideIndex++;
+    if (slideIndex > slides.length) { slideIndex = 1 }
+    slides[slideIndex - 1].classList.add('active');
+    setTimeout(showSlides, 5000); 
+  }
+  showSlides();
+
+  /* LIGHTBOX */
+  function openLightbox(element) {
+    const imgUrl = element.querySelector('img').src;
+    document.getElementById('lightbox-img').src = imgUrl;
+    document.getElementById('lightbox').style.display = 'flex';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').style.display = 'none';
+  }
+  window.onclick = function(event) {
+    if (event.target == document.getElementById('lightbox')) closeLightbox();
+  }
+</script>
+
+</body>
+</html>
